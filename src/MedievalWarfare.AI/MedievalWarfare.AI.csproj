@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(MedievalWarfareLibraryTargetFramework)</TargetFramework>
+    <RootNamespace>MedievalWarfare.AI</RootNamespace>
+    <Description>Computer player rule engine and executors.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <MedievalWarfareDeterministic>true</MedievalWarfareDeterministic>
+    <MedievalWarfareNoIO>true</MedievalWarfareNoIO>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MedievalWarfare.AI.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../MedievalWarfare.Core/MedievalWarfare.Core.csproj" />
+    <ProjectReference Include="../MedievalWarfare.Sim/MedievalWarfare.Sim.csproj" />
+  </ItemGroup>
+
+</Project>
