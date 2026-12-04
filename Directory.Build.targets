@@ -1,0 +1,37 @@
+<Project>
+  <!--
+    Determinism opt-in.
+    A project sets <MedievalWarfareDeterministic>true</MedievalWarfareDeterministic> to get the MedievalWarfare.Analyzers rules MWD001-MWD005
+    and the [assembly: MedievalWarfare.Core.MedievalWarfareDeterministic] marker. <MedievalWarfareNoIO>true</MedievalWarfareNoIO> additionally enables
+    MWD006 via [assembly: MedievalWarfare.Core.MedievalWarfareNoIO].
+  -->
+  <!-- Fixed overflow policy; MedievalWarfare.Core reads MW_OVERFLOW_SATURATE in OverflowPolicy. -->
+  <PropertyGroup Condition="'$(MedievalWarfareOverflowPolicy)' == 'Saturate'">
+    <DefineConstants>$(DefineConstants);MW_OVERFLOW_SATURATE</DefineConstants>
+  </PropertyGroup>
+  <Target Name="MedievalWarfareValidateOverflowPolicy" BeforeTargets="CoreCompile"
+          Condition="'$(MedievalWarfareOverflowPolicy)' != 'Throw' and '$(MedievalWarfareOverflowPolicy)' != 'Saturate'">
+    <Error Text="MedievalWarfareOverflowPolicy must be Throw or Saturate, not '$(MedievalWarfareOverflowPolicy)'." />
+  </Target>
+
+  <!--
+    Every project under src/ (but the analyzers themselves) gets MWC001 (CultureAnalyzer): interpolated strings must not
+    format numbers or dates with the machine's culture. The determinism rules stay opt-in (DeterminismAnalyzer).
+  -->
+  <PropertyGroup>
+    <MedievalWarfareAnalyzed Condition="'$(MedievalWarfareDeterministic)' == 'true' or '$(MedievalWarfareNoIO)' == 'true'">true</MedievalWarfareAnalyzed>
+    <MedievalWarfareAnalyzed Condition="'$(MSBuildProjectName)' != 'MedievalWarfare.Analyzers' and $([System.String]::Copy('$(MSBuildProjectDirectory)/').StartsWith('$(MSBuildThisFileDirectory)src'))">true</MedievalWarfareAnalyzed>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MedievalWarfareAnalyzed)' == 'true'">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)src/MedievalWarfare.Analyzers/MedievalWarfare.Analyzers.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false"
+                      PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MedievalWarfareDeterministic)' == 'true'">
+    <AssemblyAttribute Include="MedievalWarfare.Core.MedievalWarfareDeterministicAttribute" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MedievalWarfareNoIO)' == 'true'">
+    <AssemblyAttribute Include="MedievalWarfare.Core.MedievalWarfareNoIOAttribute" />
+  </ItemGroup>
+</Project>
