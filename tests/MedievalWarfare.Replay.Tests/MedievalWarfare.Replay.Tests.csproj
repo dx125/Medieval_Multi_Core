@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(MedievalWarfareLibraryTargetFramework)</TargetFramework>
+    <RootNamespace>MedievalWarfare.Replay.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/MedievalWarfare.Replay/MedievalWarfare.Replay.csproj" />
+  </ItemGroup>
+
+</Project>
