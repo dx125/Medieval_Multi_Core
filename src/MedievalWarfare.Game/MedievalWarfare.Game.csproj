@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(MedievalWarfareLibraryTargetFramework)</TargetFramework>
+    <RootNamespace>MedievalWarfare.Game</RootNamespace>
+    <Description>Match setup, session orchestration, campaign state machine, save/load.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MedievalWarfare.Game.Tests" />
+    <!-- Hosts and tests reach the session's simulation and AI. -->
+    <InternalsVisibleTo Include="mw" />
+    <InternalsVisibleTo Include="MedievalWarfare.Tools.Cli.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../MedievalWarfare.Core/MedievalWarfare.Core.csproj" />
+    <ProjectReference Include="../MedievalWarfare.Content/MedievalWarfare.Content.csproj" />
+    <ProjectReference Include="../MedievalWarfare.Sim/MedievalWarfare.Sim.csproj" />
+    <ProjectReference Include="../MedievalWarfare.Scripting/MedievalWarfare.Scripting.csproj" />
+    <ProjectReference Include="../MedievalWarfare.AI/MedievalWarfare.AI.csproj" />
+    <ProjectReference Include="../MedievalWarfare.Net/MedievalWarfare.Net.csproj" />
+    <ProjectReference Include="../MedievalWarfare.Replay/MedievalWarfare.Replay.csproj" />
+  </ItemGroup>
+
+</Project>
