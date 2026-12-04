@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(MedievalWarfareLibraryTargetFramework)</TargetFramework>
+    <RootNamespace>MedievalWarfare.Scripting.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/MedievalWarfare.Scripting/MedievalWarfare.Scripting.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../Shared/Scenario/*.cs" Link="Shared/Scenario/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>
