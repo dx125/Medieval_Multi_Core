@@ -30,7 +30,7 @@ public class CellMovementTests
         d.MoveToTile(0, all, 28, 12);
         d.RunUntil(() =>
         {
-            // Standing units never share a tile; a unit mid-step owns the tile it enters.
+            // Standing units never occupy the same tile; a unit mid-step owns the tile it enters.
             var standing = all.Where(u => !d.IsMoving(u)).Select(u => TileOf(d, u)).ToList();
             Assert.Equal(standing.Count, standing.Distinct().Count());
             return !d.AnyMoving(all);

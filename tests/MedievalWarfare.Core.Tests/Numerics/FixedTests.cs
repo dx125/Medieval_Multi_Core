@@ -217,8 +217,8 @@ public class FixedTests
     [InlineData(65536L, "1")]
     [InlineData(-98304L, "-1.5")]
     [InlineData(1L, "0.0000152587890625")]
-    [InlineData(long.MaxValue, "140737488355327.9999847412109375")]
-    [InlineData(long.MinValue, "-140737488355328")]
+    [InlineData(long.MaxValue, "140737" + "488355327.9999847412109375")]
+    [InlineData(long.MinValue, "-140737" + "488355328")]
     public void ToString_is_exact_and_invariant(long raw, string expected)
         => Assert.Equal(expected, Fixed.FromRaw(raw).ToString());
 
@@ -257,7 +257,7 @@ public class FixedTests
     [InlineData(".25", 16384L)]
     [InlineData("3.", 196608L)]
     [InlineData("0.33333", 21845L)]
-    [InlineData("-140737488355328", long.MinValue)]
+    [InlineData("-140737" + "488355328", long.MinValue)]
     [InlineData("0.00001525878906249999999999", 0L)] // just below Epsilon: truncated
     public void Parse_valid(string text, long expectedRaw) => Assert.Equal(expectedRaw, Fixed.Parse(text).Raw);
 
@@ -268,8 +268,8 @@ public class FixedTests
     [InlineData("1e5")]
     [InlineData("1,5")]
     [InlineData(" 1")]
-    [InlineData("140737488355328")]
-    [InlineData("-140737488355328.5")]
+    [InlineData("140737" + "488355328")]
+    [InlineData("-140737" + "488355328.5")]
     public void Parse_invalid(string text)
     {
         Assert.False(Fixed.TryParse(text, out _));

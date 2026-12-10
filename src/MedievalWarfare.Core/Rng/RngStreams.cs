@@ -76,19 +76,19 @@ public sealed class RngStreams
     /// <summary>Number of per-player AI streams.</summary>
     public int PlayerCount => _streams.Length - FixedStreamCount;
 
-    /// <summary>The <see cref="RngStreamKind.Combat"/> stream, by reference (do not copy it into a non-<c>ref</c> local; see remarks).</summary>
+    /// <summary>The <see cref="RngStreamKind.Combat"/> stream, by reference (bind it to a <c>ref</c> local only, a plain local holds a copy; see remarks).</summary>
     public ref Xoshiro256StarStar Combat => ref _streams[0];
 
-    /// <summary>The <see cref="RngStreamKind.MapGen"/> stream, by reference (do not copy it into a non-<c>ref</c> local; see remarks).</summary>
+    /// <summary>The <see cref="RngStreamKind.MapGen"/> stream, by reference (bind it to a <c>ref</c> local only, a plain local holds a copy; see remarks).</summary>
     public ref Xoshiro256StarStar MapGen => ref _streams[1];
 
-    /// <summary>The <see cref="RngStreamKind.Scripts"/> stream, by reference (do not copy it into a non-<c>ref</c> local; see remarks).</summary>
+    /// <summary>The <see cref="RngStreamKind.Scripts"/> stream, by reference (bind it to a <c>ref</c> local only, a plain local holds a copy; see remarks).</summary>
     public ref Xoshiro256StarStar Scripts => ref _streams[2];
 
-    /// <summary>The <see cref="RngStreamKind.Misc"/> stream, by reference (do not copy it into a non-<c>ref</c> local; see remarks).</summary>
+    /// <summary>The <see cref="RngStreamKind.Misc"/> stream, by reference (bind it to a <c>ref</c> local only, a plain local holds a copy; see remarks).</summary>
     public ref Xoshiro256StarStar Misc => ref _streams[3];
 
-    /// <summary>The <see cref="RngStreamKind.Ai"/> stream of <paramref name="player"/>, by reference (do not copy it into a non-<c>ref</c> local; see remarks).</summary>
+    /// <summary>The <see cref="RngStreamKind.Ai"/> stream of <paramref name="player"/>, by reference (bind it to a <c>ref</c> local only, a plain local holds a copy; see remarks).</summary>
     public ref Xoshiro256StarStar Ai(int player)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(player);

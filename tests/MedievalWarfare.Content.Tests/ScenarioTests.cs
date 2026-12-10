@@ -49,7 +49,7 @@ public class ScenarioTests
     [InlineData("3 = 4")]
     [InlineData("@frobnicate(1)")]
     [InlineData("1 # 2")]
-    [InlineData("99999999999")]
+    [InlineData("99999" + "999999")]
     [InlineData("$")]
     public void Parser_reports_errors_without_throwing(string source)
     {

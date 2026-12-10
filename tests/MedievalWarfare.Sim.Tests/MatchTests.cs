@@ -248,8 +248,8 @@ public class MatchTests
         Assert.True(w.Diplomacy.Shares(1, 2, Sharing.Victory));
         Assert.False(w.Diplomacy.Shares(0, 2, Sharing.Victory));
 
-        // Kill kingdom 1 (the bridge between 0 and 2). 0 and 2 remain, each on its own team (they do not share
-        // victory directly), so the match continues — neither wins.
+        // Kill kingdom 1 (the bridge between 0 and 2). 0 and 2 remain, each on its own team (neither is allied with the other
+        // directly), so the match continues — neither wins.
         d.Order(0, CommandKind.DebugKill, [OfType(w, "west.peon", 1).Single()]);
         d.RunUntil(() => (w.Players[1].Flags & PlayerFlags.Defeated) != 0, 60);
         Assert.True((w.Players[1].Flags & PlayerFlags.Defeated) != 0);
