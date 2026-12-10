@@ -175,8 +175,8 @@ whose hash differs. Keyframes make seeking cheap. `mw replay verify` does this h
 
 `GameSession` runs one match: it builds the simulation from a `MatchSetup` (ruleset, map source, players and their
 controllers, options), attaches the computer players, feeds commands (local, or through a lockstep driver), records the
-replay and produces `GameFrame`s for a client to draw. Other parts: save games and a save library, a player profile,
-campaign play and an automatic campaign solver (`CampaignAutoplay`), the multiplayer drivers and lobby state
+replay and produces `GameFrame`s for a client to draw. Other parts: save games, a player profile,
+campaign play, the multiplayer drivers and lobby state
 (`NetworkMatch`, `LockstepDriver`, `LanHost`), desync reports, match fingerprints that make peers refuse a match whose
 content differs, and diagnostics (a session log, tick phase timing). The layer has no rendering, input or audio.
 
