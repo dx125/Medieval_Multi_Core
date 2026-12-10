@@ -1,5 +1,13 @@
 <Project>
   <!--
+    The SDK picks the Microsoft.NET.ILLink.Tasks version from its own patch level (IsAotCompatible pulls the package in).
+    Pinned to the one in offline/packages, so that any 8.0.x SDK restores without a network.
+  -->
+  <ItemGroup>
+    <KnownILLinkPack Update="Microsoft.NET.ILLink.Tasks" ILLinkPackVersion="8.0.15" />
+  </ItemGroup>
+
+  <!--
     Determinism opt-in.
     A project sets <MedievalWarfareDeterministic>true</MedievalWarfareDeterministic> to get the MedievalWarfare.Analyzers rules MWD001-MWD005
     and the [assembly: MedievalWarfare.Core.MedievalWarfareDeterministic] marker. <MedievalWarfareNoIO>true</MedievalWarfareNoIO> additionally enables

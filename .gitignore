@@ -3,9 +3,6 @@ bin/
 obj/
 *.user
 
-# The offline NuGet feed travels in the archive, not in git (scripts/pack-offline.*)
-/offline/
-
 # IDE / OS
 .vs/
 .idea/
