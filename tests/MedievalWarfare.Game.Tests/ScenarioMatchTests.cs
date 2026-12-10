@@ -90,22 +90,6 @@ public sealed class ScenarioMatchTests
     }
 
     [Fact]
-    public void The_solver_issues_only_orders_and_skill_replacing_assistance()
-    {
-        Assert.True(CampaignAutoplay.IsAllowedAssist(Sim.Commands.CommandKind.Move, 0));
-        Assert.True(CampaignAutoplay.IsAllowedAssist(Sim.Commands.CommandKind.DebugKill, 0));
-        Assert.True(CampaignAutoplay.IsAllowedAssist(Sim.Commands.CommandKind.Cheat, (int)Sim.Systems.CheatCode.God));
-        Assert.True(CampaignAutoplay.IsAllowedAssist(Sim.Commands.CommandKind.Cheat, (int)Sim.Systems.CheatCode.LargeResources));
-        Assert.False(CampaignAutoplay.IsAllowedAssist(Sim.Commands.CommandKind.Cheat, (int)Sim.Systems.CheatCode.Next)); // would skip the mission
-        Assert.False(CampaignAutoplay.IsAllowedAssist(Sim.Commands.CommandKind.Cheat, (int)Sim.Systems.CheatCode.Reveal));
-        Assert.False(CampaignAutoplay.IsAllowedAssist(Sim.Commands.CommandKind.Resign, 0));
-        Assert.True(CampaignAutoplay.IsAllowedAssist(Sim.Commands.CommandKind.PickItem, 0)); // player orders
-        Assert.True(CampaignAutoplay.IsAllowedAssist(Sim.Commands.CommandKind.SetDiplomacy, 0));
-        Assert.True(CampaignAutoplay.IsAllowedAssist(Sim.Commands.CommandKind.Tribute, 0)); // player order
-        Assert.False(CampaignAutoplay.IsAllowedAssist(Sim.Commands.CommandKind.Delete, 0));
-    }
-
-    [Fact]
     public void A_one_sided_command_units_flag_lets_the_ally_command()
     {
         var b = new ScenarioBuilder();

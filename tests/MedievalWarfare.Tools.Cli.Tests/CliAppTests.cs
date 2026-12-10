@@ -48,7 +48,7 @@ public class CliAppTests
     {
         (int code, string output, _) = Run("--help");
         Assert.Equal(ExitCodes.Success, code);
-        foreach (string command in new[] { "mapgen", "bench", "campaign run", "replay verify", "desync diff", "soak" })
+        foreach (string command in new[] { "mapgen", "bench", "replay verify", "desync diff", "soak" })
         {
             Assert.Contains(command, output, StringComparison.Ordinal);
         }

@@ -18,5 +18,4 @@ TestResults/
 BenchmarkDotNet.Artifacts/
 
 # Local tool state
-/.claude/
 __pycache__/

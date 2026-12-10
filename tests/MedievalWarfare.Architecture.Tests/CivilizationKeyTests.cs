@@ -25,8 +25,6 @@ public class CivilizationKeyTests
         ["src/MedievalWarfare.AI/Scenarios/AiSkirmishScenario.cs"] = 1,
         ["src/MedievalWarfare.Sim/Scenarios/GameplayScenario.cs"] = 20,
         ["src/MedievalWarfare.Sim/Scenarios/GameplayScenario.CombatMagic.cs"] = 4,
-        ["src/MedievalWarfare.Game/Campaigns/DemoCampaign.cs"] = 14,
-        ["src/MedievalWarfare.Game/Campaigns/CampaignAutoplay.cs"] = 1,
 
         // Defaults and fallbacks with no ruleset at hand, and the client's per-civilization art (review doc: remaining).
         ["src/MedievalWarfare.Game/Session/MatchDescriptor.cs"] = 1,

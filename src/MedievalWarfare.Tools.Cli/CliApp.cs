@@ -13,7 +13,6 @@ internal static class CliApp
     [
         ("mapgen [options]", "generate a random map; --out <dir> writes a debug dump, a summary and a PNG preview", MapGenCommand.Run),
         ("bench [options]", "run the synthetic sim benchmark; reports tick p50/p99 and the final hash", BenchCommand.Run),
-        ("campaign run (--demo | <file>)", "play campaigns headless with the scripted solver; reports which missions complete", CampaignCommand.Run),
         ("replay verify|record|info", "verify replays headlessly (every stored hash), record a computer match, show a header", ReplayCommand.Run),
         ("desync diff|extract", "component diff of two snapshots or a desync report; extract a report's snapshots", DesyncCommand.Run),
         ("soak [options]", "multiplayer soak: matches through a real relay with impaired UDP and disconnects", SoakCommand.Run),
