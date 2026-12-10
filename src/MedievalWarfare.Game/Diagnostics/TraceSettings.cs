@@ -44,7 +44,7 @@ public sealed class TraceSettings
         // A '#' starts a comment that runs to the end of its line.
         IEnumerable<string> parts = (text ?? string.Empty).Split('\n')
             .Select(line => line.Split('#')[0])
-            .SelectMany(line => line.Split([',', ';', ' ', '\t', '\r'], StringSplitOptions.RemoveEmptyEntries));
+            .SelectMany(line => line.Split((char[])[',', ';', ' ', '\t', '\r'], StringSplitOptions.RemoveEmptyEntries));
         foreach (string raw in parts)
         {
             string part = raw.Trim();
