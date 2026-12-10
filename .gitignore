@@ -1,0 +1,22 @@
+# .NET build output
+bin/
+obj/
+*.user
+
+# The offline NuGet feed travels in the archive, not in git (scripts/pack-offline.*)
+/offline/
+
+# IDE / OS
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Test and benchmark output
+TestResults/
+BenchmarkDotNet.Artifacts/
+
+# Local tool state
+/.claude/
+__pycache__/

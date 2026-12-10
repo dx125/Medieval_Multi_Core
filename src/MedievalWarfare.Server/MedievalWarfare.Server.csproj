@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(MedievalWarfareAppTargetFramework)</TargetFramework>
+    <RootNamespace>MedievalWarfare.Server</RootNamespace>
+    <Description>Headless relay and lobby service.</Description>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- Source-generated winmm interop for the 1 ms timer resolution on Windows (LibraryImport). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MedievalWarfare.Server.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../MedievalWarfare.Core/MedievalWarfare.Core.csproj" />
+    <ProjectReference Include="../MedievalWarfare.Net/MedievalWarfare.Net.csproj" />
+  </ItemGroup>
+
+</Project>

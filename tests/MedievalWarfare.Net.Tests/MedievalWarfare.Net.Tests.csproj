@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(MedievalWarfareLibraryTargetFramework)</TargetFramework>
+    <RootNamespace>MedievalWarfare.Net.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FsCheck" />
+    <PackageReference Include="FsCheck.Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/MedievalWarfare.Net/MedievalWarfare.Net.csproj" />
+  </ItemGroup>
+
+</Project>

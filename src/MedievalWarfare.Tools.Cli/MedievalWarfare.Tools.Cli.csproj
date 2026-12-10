@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(MedievalWarfareAppTargetFramework)</TargetFramework>
+    <AssemblyName>mw</AssemblyName>
+    <RootNamespace>MedievalWarfare.Tools.Cli</RootNamespace>
+    <Description>The mw command-line tool: mapgen, bench, campaign, replay, desync, soak.</Description>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- Source-generated Win32 interop (the timer resolution of the soak). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MedievalWarfare.Tools.Cli.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../MedievalWarfare.Core/MedievalWarfare.Core.csproj" />
+    <ProjectReference Include="../MedievalWarfare.Content/MedievalWarfare.Content.csproj" />
+    <ProjectReference Include="../MedievalWarfare.Sim/MedievalWarfare.Sim.csproj" />
+    <ProjectReference Include="../MedievalWarfare.Scripting/MedievalWarfare.Scripting.csproj" />
+    <ProjectReference Include="../MedievalWarfare.AI/MedievalWarfare.AI.csproj" />
+    <ProjectReference Include="../MedievalWarfare.Net/MedievalWarfare.Net.csproj" />
+    <ProjectReference Include="../MedievalWarfare.Replay/MedievalWarfare.Replay.csproj" />
+    <ProjectReference Include="../MedievalWarfare.Game/MedievalWarfare.Game.csproj" />
+  </ItemGroup>
+
+</Project>

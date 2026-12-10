@@ -1,0 +1,10 @@
+# The `variant` ruleset: `base` plus changes. It shows how a ruleset patches the entries of another one.
+# Patches go below as patches of base entries, e.g.
+#   west.archer: { Armament: { range: 7 } }
+
+ruleset:
+  name: variant
+  base: base
+
+gameplay:
+  groupMoveSpeed: slowest

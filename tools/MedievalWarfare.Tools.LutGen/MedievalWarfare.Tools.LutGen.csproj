@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Build-time generator for the trigonometry lookup tables checked in as src/MedievalWarfare.Core/Numerics/TrigTables.g.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(MedievalWarfareAppTargetFramework)</TargetFramework>
+    <RootNamespace>MedievalWarfare.Tools.LutGen</RootNamespace>
+  </PropertyGroup>
+
+</Project>

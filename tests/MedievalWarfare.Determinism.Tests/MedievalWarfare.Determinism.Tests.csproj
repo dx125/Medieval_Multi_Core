@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Both runtimes: the hash stream must not depend on the .NET version either. -->
+    <TargetFrameworks>$(MedievalWarfareLibraryTargetFramework);$(MedievalWarfareAppTargetFramework)</TargetFrameworks>
+    <RootNamespace>MedievalWarfare.Determinism.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/MedievalWarfare.Core/MedievalWarfare.Core.csproj" />
+    <ProjectReference Include="../../src/MedievalWarfare.Sim/MedievalWarfare.Sim.csproj" />
+    <ProjectReference Include="../../src/MedievalWarfare.AI/MedievalWarfare.AI.csproj" />
+  </ItemGroup>
+
+</Project>

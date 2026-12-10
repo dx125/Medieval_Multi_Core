@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- The app target framework, so the net10.0 Server and Cli assemblies can be loaded and checked too. -->
+    <TargetFramework>$(MedievalWarfareAppTargetFramework)</TargetFramework>
+    <RootNamespace>MedievalWarfare.Architecture.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/MedievalWarfare.Game/MedievalWarfare.Game.csproj" />
+    <ProjectReference Include="../../src/MedievalWarfare.Server/MedievalWarfare.Server.csproj" />
+    <ProjectReference Include="../../src/MedievalWarfare.Tools.Cli/MedievalWarfare.Tools.Cli.csproj" />
+  </ItemGroup>
+
+</Project>

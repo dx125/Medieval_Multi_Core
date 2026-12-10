@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(MedievalWarfareLibraryTargetFramework)</TargetFramework>
+    <RootNamespace>MedievalWarfare.Core</RootNamespace>
+    <Description>Fixed-point math, deterministic RNG, hashing, ID types, binary reader/writer (BCL only).</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <MedievalWarfareDeterministic>true</MedievalWarfareDeterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.IO.Hashing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MedievalWarfare.Core.Tests" />
+  </ItemGroup>
+
+</Project>

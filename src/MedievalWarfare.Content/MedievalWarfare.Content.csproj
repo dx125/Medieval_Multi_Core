@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(MedievalWarfareLibraryTargetFramework)</TargetFramework>
+    <RootNamespace>MedievalWarfare.Content</RootNamespace>
+    <Description>VFS, packages, manifests, rules loader and ruleset compiler.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The ruleset compiler runs on every peer, so its output must not depend on floating point or hash order . -->
+    <MedievalWarfareDeterministic>true</MedievalWarfareDeterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../MedievalWarfare.Core/MedievalWarfare.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MedievalWarfare.Content.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Engine-default package: the built-in rulesets' YAML, served by EngineDefaultsSource. -->
+    <EmbeddedResource Include="../../content/engine/**/*.yaml" LogicalName="engine/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

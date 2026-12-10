@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(MedievalWarfareLibraryTargetFramework)</TargetFramework>
+    <RootNamespace>MedievalWarfare.Net</RootNamespace>
+    <Description>Lockstep scheduler, wire protocol, relay and lobby (shared by the server and the LAN host), LAN discovery, transports.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MedievalWarfare.Net.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../MedievalWarfare.Core/MedievalWarfare.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- transport; the only package MedievalWarfare.Net may use. -->
+    <PackageReference Include="LiteNetLib" />
+  </ItemGroup>
+
+</Project>

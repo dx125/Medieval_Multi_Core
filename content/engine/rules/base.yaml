@@ -1,0 +1,601 @@
+# The `base` ruleset: the engine's reference game. Costs, times, hit points, attack, defence, sight, range, speed, rate,
+# population, footprints, resource amounts, starting resources, damage bonuses, technology and upgrade costs, technology
+# trees and what each building researches are read from the data tables (the `tables:` section names them); every
+# number is invented for this project. This file adds the mapping of those tables onto traits, and the constants and
+# effects the tables do not contain.
+#
+# Format: top-level keys are the sections below or entries. `^Name` entries are templates; `inherits` lists templates;
+# `-Trait:` removes an inherited trait; `field+=`/`field-=` append to/remove from inherited lists. A patch must name an
+# existing entry; a new one says `new: true`. Table entries inherit `^Unit`/`^Building`/`^Resource`, then
+# `^class.<class>` and `^<culture>.<class>` when they exist.
+
+ruleset:
+  name: base
+  maxPlayers: 8
+  occupancyCellsPerTileAxis: 2
+  corpseTtlMs: 120000
+  decalCap: 4000
+  hudResources: [food, wood, stone, gold]
+  civilizations: [west, south, east]
+  commonCivilization: common
+
+resources: [food, wood, stone, gold, iron]
+
+gameplay:
+  groupMoveSpeed: slowest
+  movement: cells
+  populationLimit: 160
+  startingResources: tables
+  defaultStartingResources: medium
+  speedPixelsPerSecondPerPoint: 10
+  attackCycleMs: 6000
+  hitDelayPercent: 50
+  manaRegenPerMinute: 90
+  minimumDamage: 1
+  meleeReachPx: 18
+  interactionReachPx: 32
+  structureReachPx: 18
+  interactionTouchPx: 12
+  acquireIntervalMs: 200
+  autoChaseLeashPercent: 200
+  nodeSearchRadiusTiles: 12
+  queueCapacity: 24
+  constructionRefundPercent: 100
+  dismantleRefundPercent: 75
+  dismantleBaseMs: 5000
+  dismantleMaxMs: 10000
+  dismantleMsPerHealth: 1
+  productionRefundPercent: 100
+  researchRefundPercent: 100
+  repairTimePercent: 300
+  repairBlowMs: 1000
+  wallContinueRadiusTiles: 6
+  maxWallSegments: 64
+  idleCopyAfterMs: 25000
+  idleWorkAfterMs: 10000
+  idleWorkRadiusTiles: 12
+  repairCostPercent: 0
+  repairerFalloffPercent: 0
+  disguiseMasteryMs: 100000
+  unmaskReachFreshPercent: 350
+  unmaskReachFullPercent: 100
+  gateWatchTiles: 4
+  gateOrderHoldMs: 8000
+  gateChangeIntervalMs: 1000
+  maxGateChangesPerTick: 4
+  captureCycleMs: 1000
+  captureStep: 5
+  resistancePulseMs: 1500
+  resistancePulseStep: 8
+
+world:
+  defaultSightTiles: 2
+  nightSightPercent: 100
+  memoryRefreshTicks: 4
+  diplomacyChangeIntervalMs: 10000
+  tributeIntervalMs: 1000
+  maxTributeAmount: 100000
+  stockpileCap: 1000000000
+  tradeProfitPercent: 35
+  tradeMinDistanceTiles: 12
+  tradeDockMs: 2000
+  convertRatio: 8
+  exchangeUnitMs: 250
+  gambleOdds: [1, 2, 4, 8]
+  gambleChances: [50, 30, 18, 9]
+  gambleStakeStep: 40
+  maxGambleStake: 10000
+  loanStartAmount: 800
+  loanStepAmount: 150
+  loanGrowDelayMs: 45000
+  loanInterestAmount: 150
+  claimReachPx: 16
+  claimIntervalMs: 1000
+  guardRadiusTiles: 10
+  wanderRadiusTiles: 6
+  wanderIntervalMs: 8000
+  dayLengthMs: 1800000
+  dayStartMinute: 480
+  nightStartMinute: 1260
+  nightEndMinute: 420
+  weatherPeriodMs: 180000
+  weatherChancePercent: 25
+  weather: { grass: rain, summer: rain, snow: snow, desert: clear }
+  scoreForBuilding: 300
+  scoreForKill: 100
+  scoreMinedResources: [gold, stone]
+  victoryIntervalTicks: 20
+  deathmatchStartingResources: high
+  cheatSmallResources: 5000
+  cheatLargeResources: 25000
+  tavernFirstMs: 2000
+  tavernEveryMs: 45000
+  tavernDeathmatchEveryMs: 270000
+  mercenaryGroupMin: 6
+  mercenaryGroupMax: 10
+  mercenaryLevel: 0
+  heroLevelMin: 8
+  heroLevelMax: 24
+  fameLevelBonus: 3
+  hirePricePercent: 150
+  hireGoldPerLevel: 25
+  hireOtherPerLevel: 12
+  mercenariesTechnology: tech_mercenaries
+  heroesTechnology: tech_heroes_call
+  fameTechnology: tech_fame
+  gamblingTechnology: tech_gambling
+  loanTechnology: tech_usury
+  decorationsObstruct: true
+
+terrain:
+  - { key: grass, passable: [foot, mounted, large, air] }
+  - { key: water, passable: [ship, air], water: true }
+
+tables:
+  civilizations: [west, east, south, common]
+  units: all
+  buildings: all
+  costSuffixes: { f: food, w: wood, s: stone, g: gold, i: iron, m: mana }
+  producers: { Gate: portal, Castle: castle, Barracks: barrack, Workshop: workshop, Harbor: harbor, "Mage Tower": mage_tower, Cathedral: cathedral, Temple: temple, Market: market, Farm: farm, Monastery: monastery, "War Guild": academy }
+  resourceNodes:
+    res_gold: { resource: gold, amount: golden rocks }
+    res_stone: { resource: stone, amount: rocks }
+    fishpatch: { resource: food, amount: fish patch, footprint: false }
+  milkClasses: [cow]
+  techTrees: { west: "techtree-west", east: "techtree-east", south: "techtree-south" }
+  startingResources: { low: Low, medium: Medium, high: High }
+  bonusCivPrefixes: { w: west, e: east, s: south }
+  items: { item: weapon, item_flag: flag, item_health: potion, item_magic: spellbook, item_plusplus: weapon, item_scroll: scroll, item_soul: soul, resitem: resource }
+  objects: [CrusadeAnchor, fog_revealer]
+
+^Unit:
+  Mobile: { locomotor: foot }
+  Collision: { radius: 7, terrain: 7 }
+  CorpseOnDeath: {}
+  PopulationCost: { amount: 1 }
+  Experience: {}
+
+^Building:
+  Armor: { defence: 0 }
+  Repairable: {}
+  Burnable: {}
+  RuinOnDeath: {}
+
+^Resource: {}
+
+^Ruin:
+  ClaimOnTouch: { by: military }
+  Indestructible: {}
+
+^Cavalry:
+  Mobile: { locomotor: mounted }
+  Collision: { radius: 10, terrain: 10 }
+
+^Ship:
+  Mobile: { locomotor: ship }
+  Collision: { radius: 16 }
+  Repairable: {}
+  -CorpseOnDeath:
+
+^Siege:
+  Mobile: { locomotor: large }
+  Collision: { radius: 12, terrain: 12 }
+  Repairable: {}
+  -CorpseOnDeath:
+
+^class.footman: { Mobile: { pixelsPerSecond: 36 } }
+^class.maceman: { Mobile: { pixelsPerSecond: 36 } }
+^class.pikeman: { Mobile: { pixelsPerSecond: 36 } }
+^class.dwarf: { Mobile: { pixelsPerSecond: 36 } }
+^class.brute: { Mobile: { pixelsPerSecond: 36 } }
+^class.troll: { Mobile: { pixelsPerSecond: 42 } }
+
+^class.peon:
+  StartingWorker: {}
+  Mobile: { pixelsPerSecond: 36 }
+  Armament: { autoAcquire: false }
+  Builder: { civilizations: [own, common] }
+  Capturer: {}
+  Briber: {}
+  BribeImmune: {}
+  Harvester:
+    capacity: 10
+    gatherMs: { food: 900, wood: 900, stone: 900, gold: 900, iron: 900 }
+
+^class.fishing_boat:
+  inherits: [^Ship]
+  Minor: {}
+  Armament: { projectile: arrow }
+  Harvester:
+    capacity: 50
+    gatherMs: { food: 350 }
+^class.galleon: { inherits: [^Ship], Trader: { capacity: 1000, access: water, technology: tech_traderoutes }, Armament: { damage: cannon, projectile: cannon, cooldownMs: 3000, hitDelayMs: 0 } }
+^class.hulk: { inherits: [^Ship], Trader: { capacity: 500, access: water, technology: tech_traderoutes }, Armament: { damage: cannon, projectile: cannon, cooldownMs: 3000, hitDelayMs: 0 } }
+^class.xebec: { inherits: [^Ship], Trader: { capacity: 300, access: water, technology: tech_traderoutes }, Armament: { projectile: arrow, cooldownMs: 1300, hitDelayMs: 0 } }
+^class.catapult: { inherits: [^Siege], Armament: { damage: cannon, projectile: stone } }
+^class.hcatapult: { inherits: [^Siege], Armament: { damage: cannon, projectile: stone } }
+^class.ballista: { inherits: [^Siege], Armament: { projectile: bolt } }
+
+^class.chariot: { Mobile: { speed: 4 }, Armament: { rate: 3 } }
+^class.trader:
+  Mobile: { speed: 4 }
+  Trader: { capacity: 100, access: land, technology: tech_traderoutes }
+  Minor: {}
+^west.trader: { Trader: { capacity: 500 } }
+^south.trader: { Trader: { capacity: 300 } }
+^east.peon: { Trader: { capacity: 100, access: land, technology: tech_traderoutes } }
+
+^class.knight: { inherits: [^Cavalry], Mobile: { pixelsPerSecond: 68 } }
+^class.heavy_cavalry: { inherits: [^Cavalry] }
+^class.swift_rider: { inherits: [^Cavalry] }
+
+^class.fishpatch: { ResourceNode: { growPercent: 5, growEveryMs: 10000, growMax: 2000 } }
+
+^class.cow:
+  Mobile: { pixelsPerSecond: 24 }
+  ResourceNode:
+    regenMs: 500
+    gatherMs: 200
+    carry: 50
+    keepWhenEmpty: true
+  SpawnOnDeath: { type: common.meat, start: 300, perSecond: 2, max: 600, piece: 100 }
+  Capturable: { instant: true, technology: tech_cattle_raiding }
+  Animal: { grazes: true }
+^class.bear:
+  Mobile: { pixelsPerSecond: 24 }
+  Animal: { wanders: true, prowls: true }
+^class.portal:
+  ClaimOnTouch: { by: military }
+  Indestructible: {}
+  -Burnable:
+  -RuinOnDeath:
+^class.ghost: { Producible: { by: [common.portal] }, Mobile: { pixelsPerSecond: 60 }, Banshee: {} }
+^class.prophet: { MagicImmune: {} }
+^class.skeleton: { Producible: { by: [common.portal] }, Mobile: { pixelsPerSecond: 36 } }
+^class.market: { TradeDock: { access: land } }
+^class.tavern: { Tavern: {} }
+^class.spy: { Detector: { radius: 5 }, Impersonator: { never: [machines, ships, magic_creatures], except: [mage] }, Mobile: { pixelsPerSecond: 36 } }
+^class.assassin: { Detector: { radius: 5 } }
+
+^class.castle:
+  DropOff: { resources: [food, wood, stone, gold, iron] }
+  ProtectedDelete: {}
+  Seat: {}
+  Holder: { healPerMinute: 120 }
+^class.farm:
+  DropOff: { resources: [food] }
+^class.lumber:
+  DropOff: { resources: [wood], autoGather: true }
+^class.storage:
+  DropOff: { resources: [stone, gold], autoGather: true }
+^class.harbor:
+  DropOff: { resources: [food], access: [water] }
+  Building: { placement: coast, coastReachTiles: 2 }
+  TradeDock: { access: water }
+
+^class.cathedral: { ProtectedDelete: {}, CrusadePreacher: {} }
+^class.temple: { ProtectedDelete: {} }
+^class.monastery: { ProtectedDelete: {} }
+^class.mage_tower: { ProtectedDelete: {} }
+^class.merchant_guild: { ProtectedDelete: {} }
+^class.academy: { ProtectedDelete: {} }
+
+^class.field:
+  ResourceNode: { resource: food, amount: unlimited, workers: 1 }
+  WalkableFootprint: {}
+  ReadyAtOnce: {}
+  DropOff: { autoGather: true }
+  Decay: { afterMs: 60000, everyMs: 5000, health: 10, growMs: 1196 }
+  -Burnable:
+  -RuinOnDeath:
+
+^class.wall_wood:
+  Wall: {}
+  -Burnable:
+  RuinOnDeath: { lasting: true }
+^class.wall_stone:
+  Wall: {}
+  -Burnable:
+  RuinOnDeath: { lasting: true }
+^class.gate_wood:
+  Gate: { passage: ["0011100"], turnedPassage: ["0", "1", "1", "1", "0", "0"], approachTiles: [2, 1, 2, 2] }
+  -Burnable:
+  RuinOnDeath: { lasting: true }
+^class.gate_stone:
+  Gate: { passage: ["0011100"], turnedPassage: ["0", "1", "1", "1", "0", "0"], approachTiles: [2, 2, 2, 2] }
+  -Burnable:
+  RuinOnDeath: { lasting: true }
+^class.bridge:
+  Building: { placement: bridge }
+  Bridge: {}
+  -Burnable:
+
+^class.archer: { Armament: { projectile: arrow }, Mobile: { pixelsPerSecond: 36 } }
+^class.longbowman: { Armament: { projectile: arrow }, Mobile: { pixelsPerSecond: 36 } }
+^class.horse_archer: { Armament: { projectile: arrow } }
+^class.tower_wood: { Armament: { projectile: arrow, cooldownMs: 1000, hitDelayMs: 0 } }
+^class.tower_wood2: { Armament: { projectile: arrow, cooldownMs: 1000, hitDelayMs: 0 } }
+^class.tower_stone: { Armament: { projectile: arrow, cooldownMs: 1000, hitDelayMs: 0 } }
+^class.tower_stone2: { Armament: { damage: cannon, projectile: cannon, cooldownMs: 3000, hitDelayMs: 0 } }
+^class.tower_fire: { Armament: { damage: cannon, projectile: rocket_arrow, cooldownMs: 3000, hitDelayMs: 0 } }
+^class.mage: { Armament: { projectile: magic }, Mobile: { pixelsPerSecond: 36 } }
+^class.priest: { Armament: { projectile: magic }, Mobile: { pixelsPerSecond: 36 } }
+^class.dragon: { Armament: { projectile: flame_ball } }
+^class.crusader: { BribeImmune: {}, Mobile: { pixelsPerSecond: 68 } }
+^class.dummy:
+  TrainingDummy: {}
+  Minor: {}
+  -Burnable:
+  -RuinOnDeath:
+^class.outpost:
+  Holder: { healPerMinute: 120 }
+^class.zealot:
+  ConvertsFrom: { classes: [peon], order: become_jihadw }
+  Armament: { rate: 3 }
+^west.priest: { Armament: { rate: 2 } }
+^south.priest: { Armament: { rate: 2 } }
+^class.skybarge:
+  Mobile: { locomotor: air, speed: 5 }
+  Collision: { radius: 12 }
+^east.priest:
+  ConvertsFrom: { classes: [monk], order: become_priest }
+^class.arcane_workshop:
+  ItemCrafter: { items: [common.item_health, common.item_magic, common.item_plusplus] }
+^Item: {}
+
+common.tree:
+  new: true
+  inherits: [^Resource]
+  Identity: { class: tree, civ: common }
+  Building: { width: 1, height: 1 }
+  ResourceNode: { resource: wood, amount: 100 }
+
+common.meat:
+  new: true
+  inherits: [^Item]
+  Identity: { class: meat, civ: common }
+  Item: { kind: resource, resource: food, power: 100, holders: [infantryunits, mountedunits], looks: [item_meat] }
+  Lifetime: { ms: 120000 }
+
+common.bird:
+  new: true
+  Identity: { class: bird, civ: common }
+  Mobile: { locomotor: air, speed: 5 }
+  Health: { max: 10 }
+  Animal: { wanders: true, ambient: true }
+common.eagle:
+  new: true
+  Identity: { class: eagle, civ: common }
+  Mobile: { locomotor: air, speed: 6 }
+  Health: { max: 10 }
+  Animal: { wanders: true, ambient: true }
+
+common.ground_object:
+  new: true
+  Identity: { class: ground_object, civ: common }
+
+tech_fields: { Technology: { effects: [{ stat: carryCapacity, add: 2, classes: [field] }] } }
+tech_irrigation: { Technology: { effects: [{ stat: carryCapacity, add: 4, classes: [field] }] } }
+tech_woodplus: { Technology: { effects: [{ stat: carryCapacity, add: 2, classes: [tree] }] } }
+tech_stoneplus: { Technology: { effects: [{ stat: carryCapacity, add: 2, classes: [res_stone] }] } }
+tech_goldplus: { Technology: { effects: [{ stat: carryCapacity, add: 2, classes: [res_gold] }] } }
+tech_ironplus: { Technology: { effects: [{ stat: carryCapacity, add: 2, classes: [res_iron] }] } }
+tech_orefloatation: { Technology: { effects: [{ stat: depletion, percent: -50, classes: [res_gold, res_stone] }] } }
+tech_feudalism: { Technology: { effects: [{ stat: cost, percent: -20, classes: [peon] }] } }
+tech_slavery: { Technology: { effects: [{ stat: cost, percent: -20, classes: [peon] }] } }
+tech_horsemanship: { Technology: { effects: [{ stat: cost, percent: -25, classes: [horse_archer, heavy_cavalry] }] } }
+tech_meditation: { Technology: { effects: [{ stat: cost, percent: -25, classes: [monk], civ: east }] } }
+tech_architecture: { Technology: { effects: [{ stat: buildRate, percent: 43, category: building }] } }
+tech_greatwall: { Technology: { effects: [{ stat: maxHealth, percent: 30, classes: [wall_stone, gate_stone, tower_stone, tower_stone2] }] } }
+tech_fanaticism: { Technology: { effects: [{ stat: resistance, percent: 50, category: building }] } }
+tech_devotion: { Technology: { effects: [{ stat: resistance, percent: 50, category: building }] } }
+tech_supplystorage: { Technology: { effects: [{ stat: populationLimit, percent: 25 }] } }
+tech_seafood: { Technology: { effects: [{ stat: populationLimit, percent: 25 }] } }
+tech_temperiron: { Technology: { effects: [{ stat: attack, add: 1, damage: sword, category: unit }] } }
+tech_scimitar: { Technology: { effects: [{ stat: attack, add: 1, damage: sword, category: unit }] } }
+tech_crossbow: { Technology: { effects: [{ stat: attack, add: 1, damage: arrow }] } }
+tech_chemistry: { Technology: { effects: [{ stat: attack, add: 1, damage: arrow }] } }
+tech_engineering: { Technology: { effects: [{ stat: attack, add: 5, classes: [catapult, hcatapult, galleon, hulk, tower_stone2, tower_fire] }] } }
+tech_unarmed_drill: { Technology: { effects: [{ stat: attack, add: 1, classes: [peon] }] } }
+tech_scalearmor: { Technology: { effects: [{ stat: defence, add: 1, classes: [peon, footman, archer, maceman, longbowman, pikeman, monk, assassin, spy, mage, priest, dwarf, brute, guardsman, spirit, ghost, zealot, skeleton] }] } }
+tech_chainmail: { Technology: { effects: [{ stat: defence, add: 2, classes: [peon, footman, archer, maceman, longbowman, pikeman, monk, assassin, spy, mage, priest, dwarf, brute, guardsman, spirit, ghost, zealot, skeleton] }] } }
+tech_ridinghorses:
+  Technology:
+    effects:
+      - { stat: attack, add: 2, classes: [horse_archer, heavy_cavalry] }
+      - { stat: defence, add: 1, classes: [horse_archer, heavy_cavalry] }
+tech_concentration: { Technology: { effects: [{ stat: manaRegen, percent: 200, category: unit }] } }
+tech_learning: { Technology: { effects: [{ stat: experienceCap, add: 4, category: unit }] } }
+tech_heroism: { Technology: { effects: [{ stat: experienceCap, add: 1000, category: unit }] } }
+tech_bodybuilding: { Technology: { effects: [{ stat: healthPerLevel, add: 5, category: unit }] } }
+tech_philosophy: { Technology: { effects: [{ stat: startingLevel, add: 2, classes: [monk, priest] }] } }
+tech_landingtactics: { Technology: { effects: [{ stat: holderCapacity, percent: 50, groups: [ships] }] } }
+tech_inquisition: { Technology: { effects: [{ stat: attack, add: 5, classes: [priest] }] } }
+tech_medicine: { Technology: { effects: [{ stat: abilityRange, add: 2, classes: [priest] }] } }
+tech_tradetaxes: { Technology: { effects: [{ stat: income, percent: 5, classes: [market] }] } }
+tech_banking: { Technology: { effects: [{ stat: income, percent: 7, classes: [market] }] } }
+tech_gunpowder: { Technology: { effects: [{ stat: attack, add: 10, classes: [tower_stone2] }] } }
+
+common.galleon:
+  Researcher: { upgrades+=: [up_ship_level3, up_ship_level4, up_ship_level5, up_ship_level6] }
+up_ship_level2: { Upgrade: { effects: [{ stat: fireRate, add: 25 }] } }
+up_ship_level3: { Upgrade: { after: [up_ship_level2], effects: [{ stat: fireRate, add: 33 }] } }
+up_ship_level4: { Upgrade: { after: [up_ship_level3], effects: [{ stat: fireRate, add: 42 }] } }
+up_ship_level5: { Upgrade: { after: [up_ship_level4], effects: [{ stat: fireRate, add: 50 }] } }
+up_ship_level6: { Upgrade: { after: [up_ship_level5], effects: [{ stat: fireRate, add: 125 }] } }
+
+combat:
+  experiencePerDamagePercent: 0
+  experiencePerKill: 1
+  levelBaseXp: 1
+  levelStepXp: -1
+  murderBlowMana: 60
+  natureManaRegenPercent: 50
+  dummyDamagePerPoint: 75
+  experienceSpeeds: { tech_warfare: 70, tech_tactics: 50, tech_war_treatise: 35 }
+  levelCapBuildings: { classes: [academy] }
+  levelCapPerBuilding: 10
+  targetPriority: [0, 2000, 3000, 4000, 4000, 6000, 7000, 8000, 500, 4000, 2800, 2200, 0]
+  siegeTargetPriority: [4000, 5000, 1000, 6000, 3000, 2000, 2500, 7000, 0, 3000, 5500, 5200, 4000]
+  siegeScanners: { classes: [catapult, hcatapult] }
+  bowLevelClasses: { classes: [archer, longbowman, horse_archer, ballista, xebec] }
+  targetMages: { classes: [mage] }
+  targetTrainers: { classes: [barrack, church, workshop] }
+  targetSeats: { classes: [castle, cathedral, academy, mage_tower, merchant_guild, monastery, temple] }
+  helpRadiusTiles: 3
+  guardRadiusTiles: 3
+  counterBlowClasses: { classes: [pikeman] }
+  counterBlowPercent: 20
+  fleeClasses: { classes: [peon] }
+  fleeTiles: 5
+  fleeRestMs: 3000
+  baseLevelCap: 0
+  attackPerLevel: 1
+  defenceHalvesPerLevel: 1
+  heroLevel: 12
+  leadershipTechnology: tech_nobility
+  leadershipBelowLevel: 11
+  leadershipSharePercent: 100
+  honorTechnology: tech_honor
+  honorAttackPercent: 50
+  dummyMaxLevel: 8
+  heroNames: tables
+  exitRadiusTiles: 3
+  unitKeywords:
+    allunits: [foot, mounted, large]
+    earthunits: [foot, mounted, large]
+    infantryunits: [foot]
+    mountedunits: [mounted]
+  craftMsPerGold: 250
+  craftBookMsPerGold: 500
+  craftGoldStep: 10
+  craftExperienceDivisor: 5
+  craftPotionStatDivisor: 2
+  craftEquipmentDivisor: 4
+  craftEquipmentMax: 250
+  bribeLevelOffset: 20
+  bribeGoldPerLevelPercent: 250
+  captureTowers: { classes: [tower_wood, tower_wood2, tower_stone, tower_stone2] }
+  crusadeAnchor: west.crusadeanchor
+  crusader: west.crusader
+  crusadeStart: 16
+  crusadeRestart: 4
+  crusadeCeilingStep: 4
+  crusadeCeilingMax: 36
+  crusadeGather: { 0: 12, 15: 8, 20: 4, 30: 1 }
+  crusaderArrivalMs: 500
+  crusadeAnchorRadiusTiles: 4
+  bansheeSpell: spell_curse
+  bansheeChance: 71
+  bansheeOutOf: 1001
+  magicAttackers: { classes: [mage, dragon, prophet, priest] }
+  soulBerserkSpell: spell_berserk
+  marketTechnology: tech_jewelry
+  marketFirstMs: 1000
+  marketEveryMs: 60000
+  marketSize: 8
+  marketBuyPercent: 400
+  marketOffers:
+    - [common.item_magic spells item_book1]
+    - [common.item_plusplus attack item_sword1 5-20, common.item_plusplus attack item_bow1 5-20, common.item_plusplus defence item_shield1 5-20]
+    - [common.item_magic spells item_book1]
+    - [common.item_health attack item_potion6 5-20, common.item_health defence item_potion7 5-20, common.item_health health item_potion2 25-100, common.item_health levels item_potion3 1-1, common.item_health mana item_potion1 25-100]
+  marketBookSpells: [spell_firerain, spell_lightning, spell_heal, spell_summon_skybarge, spell_summon_bats, spell_bless, spell_freeze, spell_berserk, spell_lightning, spell_cloak, spell_summon_golem, spell_magicvision, raisedead, spell_flamebolt, spell_turntostone, spell_whirlpool, spell_summon_dragon, spell_flamebolt, spell_raiseexp, spell_summon_spirit, spell_curse]
+  tournamentTechnology: tech_jousting
+  tournamentEvery: 75
+  tournamentGrant: 1
+  tournamentPupils: { civ: east, classes: [peon, monk, assassin, priest] }
+  projectiles:
+    arrow: { pixelsPerSecond: 400, homing: true }
+    bolt: { pixelsPerSecond: 480, homing: false, onTile: true }
+    stone: { pixelsPerSecond: 200, homing: false, onTile: true, splashTiles: 2, splashPercent: 50 }
+    cannon: { pixelsPerSecond: 320, homing: false, onTile: true, splashTiles: 2, splashPercent: 50 }
+    rocket_arrow: { pixelsPerSecond: 360, homing: false, onTile: true, splashTiles: 2, splashPercent: 50 }
+    magic: { pixelsPerSecond: 320, homing: true }
+    flame_ball: { pixelsPerSecond: 280, homing: true }
+    freeze_bolt: { pixelsPerSecond: 700, homing: false, dropPx: 500 }
+    flame_bolt: { pixelsPerSecond: 700, homing: false, burns: true }
+    meteor: { pixelsPerSecond: 400, homing: false, dropPx: 150 }
+
+spell_heal: { new: true, Spell: { affects: all, bookValue: 5, effect: heal, amount: 6, mana: 4, range: 3, castMs: 500, targets: { category: unit, except: [troll, catapult, hcatapult, ballista, skybarge, galleon, hulk, xebec, ghost, skeleton, fishing_boat] } } }
+spell_bless: { new: true, Spell: { target: ground, radius: 4, reveal: 3, bookValue: 5, effect: bless, amount: 5, durationMs: 30000, mana: 50, range: 8, castMs: 500, targets: { category: unit } } }
+spell_lightning: { new: true, Spell: { affects: all, reveal: 3, bookValue: 20, effect: damage, amount: 150, mana: 50, range: 12, castMs: 500 } }
+spell_freeze: { new: true, Spell: { affects: all, target: ground, reveal: 3, radius: 3, amount: 40, bookValue: 50, effect: freeze, durationMs: 20000, mana: 60, range: 12, castMs: 500, projectile: freeze_bolt, targets: { category: unit, except: [troll, catapult, hcatapult, ballista, skybarge, galleon, hulk, xebec, ghost, skeleton, fishing_boat] } } }
+spell_cloak: { new: true, Spell: { affects: all, reveal: 3, bookValue: 10, effect: cloak, durationMs: 45000, mana: 50, range: 8, castMs: 500, targets: { category: unit } } }
+spell_summon_bats: { new: true, Spell: { effect: summon, summon: common.bat, range: 16, castMs: 500, bookValue: 1, bookMinimum: 40 } }
+spell_summon_golem: { new: true, Spell: { effect: summon, summon: common.troll, range: 4, castMs: 1000 } }
+spell_summon_dragon: { new: true, Spell: { effect: summon, summon: common.dragon, range: 4, castMs: 1000 } }
+spell_summon_skybarge: { new: true, Spell: { effect: summon, summon: common.skybarge, range: 4, castMs: 1000 } }
+spell_summon_spirit: { new: true, Spell: { effect: summon, summon: common.spirit, range: 4, castMs: 1000 } }
+spell_firerain: { new: true, Spell: { bookValue: 50, effect: areaDamage, amount: 40, radius: 2, square: 1, scatter: 2, pulseMs: 170, durationMs: 3400, projectile: meteor, reveal: 3, mana: 100, range: 14, castMs: 500 } }
+spell_whirlpool: { new: true, Spell: { bookValue: 20, reveal: 3, effect: areaDamage, amount: 20, radius: 1, square: 1, pulseMs: 250, moveMs: 2000, durationMs: 30000, mana: 50, range: 16, castMs: 500, targets: { locomotor: ship } } }
+spell_flamebolt: { new: true, Spell: { affects: all, reveal: 3, bookValue: 30, effect: damage, amount: 60, mana: 50, range: 18, castMs: 500, projectile: flame_bolt } }
+spell_turntostone: { new: true, Spell: { affects: all, reveal: 3, durationMaxMs: 300000, bookValue: 10, effect: stone, durationMs: 120000, mana: 50, range: 20, castMs: 500, targets: { category: unit } } }
+spell_berserk: { new: true, Spell: { affects: all, target: ground, reveal: 3, radius: 2, bookValue: 30, effect: confuse, durationMs: 20000, mana: 70, range: 12, castMs: 500, targets: { category: unit } } }
+spell_magicvision: { new: true, Spell: { bookValue: 5, effect: reveal, durationMs: 60000, pulseMs: 250, reveal: 8, mana: 30, range: 1024, castMs: 500 } }
+spell_raiseexp: { new: true, Spell: { affects: all, bookValue: 5, effect: experience, amount: 1, mana: 10, range: 1, castMs: 500, targets: { civ: east, classes: [peon, monk, assassin, priest] } } }
+spell_curse:
+  new: true
+  Spell:
+    bookValue: 30
+    effect: curse
+    amount: 50
+    durationMs: 30000
+    mana: 50
+    range: 8
+    castMs: 500
+    reveal: 3
+    targets: { category: unit, except: [troll, catapult, hcatapult, ballista, skybarge, galleon, hulk, xebec, ghost, skeleton, fishing_boat] }
+spell_hypnotize: { new: true, Spell: { affects: all, reveal: 3, bookValue: 30, effect: hypnotize, durationMs: 30000, mana: 50, range: 8, castMs: 500, targets: { category: unit } } }
+raisedead: { new: true, Spell: { target: self, bookValue: 10, effect: raiseDead, summon: common.skeleton, count: 64, radius: 8, mana: 70, range: 8, castMs: 1000, targets: { category: unit, except: [troll, catapult, hcatapult, ballista, skybarge, galleon, hulk, xebec, ghost, skeleton, fishing_boat, bat, mage, dwarf, brute, spirit, dragon] } } }
+cloak: { new: true, Spell: { effect: cloak, target: self, durationMs: 2000, mana: 50, drain: 1 } }
+murder: { new: true, Spell: { effect: murder, amount: 15, affects: all, mana: 50, range: 0, castMs: 500, targets: { category: unit } } }
+
+common.item: { Item: { power: 3 } }
+common.item_armor:
+  new: true
+  inherits: [^Item]
+  Identity: { class: item_armor, civ: common }
+  Item: { kind: armor, holders: [infantryunits, mountedunits], power: 2 }
+common.item_health:
+  Item:
+    health: 100
+    looks: [item_potion1, item_potion2, item_potion3, item_potion4, item_potion5, item_potion6, item_potion7, item_potion8]
+    crafts: [levels item_potion3, mana item_potion1, attack item_potion7, defence item_potion6]
+common.item_magic:
+  Item:
+    spell: spell_firerain
+    charges: 3
+    cooldownMs: 10000
+    looks: [item_book1, item_book2, item_book3]
+    crafts:
+      - spell_firerain
+      - spell_lightning
+      - spell_heal
+      - spell_summon_skybarge
+      - spell_summon_bats
+      - spell_bless
+      - spell_freeze
+      - spell_berserk
+      - spell_cloak
+      - spell_summon_golem
+      - spell_magicvision
+      - raisedead
+      - spell_turntostone
+      - spell_whirlpool
+      - spell_summon_dragon
+      - spell_flamebolt
+      - spell_raiseexp
+      - spell_summon_spirit
+      - spell_curse
+common.item_plusplus:
+  Item:
+    power: 3
+    looks: [item_sword, item_sword1, item_sword2, item_sword3, item_bow1, item_bow2, item_bow3, item_shield1, item_shield2, item_shield3]
+    crafts: [attack item_sword1, attack item_bow1, defence item_shield1]
+common.item_soul: { Item: {} }
+spell_soulbind: { new: true, Spell: { bookValue: 10, effect: soulBind, summon: common.item_soul, affects: all, mana: 50, range: 8, castMs: 500, targets: { category: unit } } }
+common.resitem: { Item: { resource: gold, power: 100, looks: [item_gold, item_stone, item_food, item_wood, item_milk, item_meat] } }
+
+common.fog_revealer: { Lifetime: { ms: 60000 } }
+

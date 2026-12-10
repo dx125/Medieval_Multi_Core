@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(MedievalWarfareLibraryTargetFramework)</TargetFramework>
+    <RootNamespace>MedievalWarfare.Replay</RootNamespace>
+    <Description>Replay record/playback and verification.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <MedievalWarfareDeterministic>true</MedievalWarfareDeterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../MedievalWarfare.Core/MedievalWarfare.Core.csproj" />
+    <ProjectReference Include="../MedievalWarfare.Sim/MedievalWarfare.Sim.csproj" />
+  </ItemGroup>
+
+</Project>
