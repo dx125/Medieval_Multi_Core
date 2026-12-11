@@ -19,6 +19,8 @@ mkdir -p offline/packages
 
 # --source on the command line replaces the sources of NuGet.config (the repository config lists only the offline feed).
 dotnet restore MedievalWarfare.sln --source "$source_url" --verbosity minimal
+# Packages that the next milestones need (tools/offline is not part of the solution).
+dotnet restore tools/offline/OfflineExtras.csproj --source "$source_url" --verbosity minimal
 
 count=0
 while IFS= read -r -d '' package; do

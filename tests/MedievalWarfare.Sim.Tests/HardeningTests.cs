@@ -15,7 +15,7 @@ using Xunit;
 namespace MedievalWarfare.Sim.Tests;
 
 /// <summary>
-/// Regression tests for the part A review. R1-R10 are the reviewer's adversarial repros, inverted to
+/// Regression tests for the part A review. R1-R10 are the review's adversarial repros, inverted to
 /// assert the fixed behaviour.
 /// </summary>
 public class HardeningTests

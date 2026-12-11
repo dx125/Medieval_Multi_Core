@@ -1,0 +1,6 @@
+<Project>
+  <!-- This folder is outside the solution and has its own versions; the repository's central package management stays off here. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>

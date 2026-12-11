@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Not part of the solution. scripts/pack-offline.* restores this project as well, so that the packages the next milestones
+    need are already in offline/packages when the work happens on a machine without a network. When a package is added to
+    a real project, add it to Directory.Packages.props with the same version; this project only keeps the feed complete.
+    Microsoft.Data.Sqlite brings the SQLitePCLRaw packages with the native SQLite library for Linux, Windows and macOS.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.31" />
+  </ItemGroup>
+
+</Project>

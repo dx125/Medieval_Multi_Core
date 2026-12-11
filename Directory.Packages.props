@@ -11,6 +11,10 @@
     <!-- MIT; lockstep transport over UDP. -->
     <PackageVersion Include="LiteNetLib" Version="2.1.4" />
   </ItemGroup>
+  <ItemGroup Label="Next milestones">
+    <!-- MIT; match history and players (docs/ROADMAP.md). The packages already travel in offline/packages through tools/offline. -->
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="8.0.31" />
+  </ItemGroup>
   <ItemGroup Label="Analyzers">
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="4.8.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="3.11.0" />

@@ -19,6 +19,9 @@ try {
     # --source on the command line replaces the sources of NuGet.config (the repository config lists only the offline feed).
     dotnet restore MedievalWarfare.sln --source $Source --verbosity minimal
     if ($LASTEXITCODE -ne 0) { throw 'restore failed' }
+    # Packages that the next milestones need (tools/offline is not part of the solution).
+    dotnet restore tools/offline/OfflineExtras.csproj --source $Source --verbosity minimal
+    if ($LASTEXITCODE -ne 0) { throw 'restore of tools/offline failed' }
 
     $packages = Get-ChildItem -Path $cache -Recurse -Filter *.nupkg
     foreach ($package in $packages) { Copy-Item $package.FullName offline/packages/ }

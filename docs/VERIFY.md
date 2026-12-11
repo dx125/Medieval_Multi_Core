@@ -27,6 +27,17 @@ dotnet build MedievalWarfare.sln -c Release
 dotnet test MedievalWarfare.sln -c Release --no-build
 ```
 
+Check that the feed is complete before the work moves to a machine without a network:
+
+```
+python3 scripts/check-offline-feed.py     # every package and every net8.0 dependency must be in offline/packages
+scripts/check-licenses.sh                 # every package must carry a permitted licence
+```
+
+The feed must hold `Microsoft.Data.Sqlite` and the SQLitePCLRaw packages with the native SQLite library (they are restored
+through `tools/offline/OfflineExtras.csproj`, which `scripts/pack-offline.*` handles). When the first check names a missing
+package, run `scripts/pack-offline.sh` again on a machine with a network and commit the new files in `offline/packages`.
+
 Expected: the build has no errors and no analyzer errors (the determinism analyzers are errors); all tests pass.
 The number of tests is lower than before the cut by the tests that were removed; record the new total here:
 `____ passed, 0 failed`.
