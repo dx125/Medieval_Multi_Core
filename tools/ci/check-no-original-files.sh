@@ -8,6 +8,9 @@
 #   tools/ci/check-no-original-files.sh --range A..B    # additionally every blob added or modified by a commit in A..B
 #   tools/ci/check-no-original-files.sh --range B       # every commit reachable from B
 #
+# The offline NuGet feed (offline/packages/*.nupkg) is the one exception: it holds third-party build dependencies, not
+# game files, and its licences are checked by scripts/check-licenses.sh.
+#
 # Environment: MW_MAX_FILE_BYTES (default 1048576) is the size limit of a single file.
 set -euo pipefail
 
@@ -42,6 +45,10 @@ check_path() {
   local where="$1" path="$2" size="$3" ext
   ext="${path##*.}"
   ext="$(printf '%s' "$ext" | tr 'A-Z' 'a-z')"
+  # The offline NuGet feed is allowed, whatever the size of a package.
+  case "$path" in
+    offline/packages/*.nupkg) return 0 ;;
+  esac
   if [ "$ext" != "$path" ] && printf '%s' "$ext" | grep -Eq "^(${denied})$"; then
     fail "$where: '$path' has the extension .$ext, which is not allowed in this repository."
   fi

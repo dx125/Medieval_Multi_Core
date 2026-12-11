@@ -47,5 +47,14 @@ head -c 2000000 /dev/zero | tr '\0' 'a' > "$repo/big.txt"
 git -C "$repo" add -A && git -C "$repo" commit -q -m big
 expect 1 "a file above the size limit is refused"
 
+new_repo
+mkdir -p "$repo/offline/packages"
+head -c 2000000 /dev/zero | tr '\0' 'a' > "$repo/offline/packages/some.package.1.0.0.nupkg"
+git -C "$repo" add -A && git -C "$repo" commit -q -m feed
+expect 0 "a package of the offline NuGet feed is allowed, whatever its size"
+head -c 100 /dev/zero | tr '\0' 'a' > "$repo/other.nupkg"
+git -C "$repo" add -A && git -C "$repo" commit -q -m stray
+expect 1 "a package outside the offline feed is refused"
+
 [ "$failures" -eq 0 ] && echo "all cases pass" || echo "$failures case(s) failed"
 exit "$failures"
